@@ -34,6 +34,7 @@
 
 
 <p><a href="stuff.html">stuff i can do</a></p>
+<table align="right" width="45%"><tr><td id="visits"></td></tr></table>
 <p><a href="videos.html">my videos</a></p>
 <p><a href="dogs.html">my dogs</a></p>
 
@@ -52,8 +53,6 @@
 </ul>
 
 <p>easiest way to contact me is discord, im <b>fartenone</b></p>
-
-<p id="visits"></p>
 
 <script>
     var black = true
@@ -95,7 +94,7 @@
         .then(function (x) { return x.json() })
         .then(function (x) {
             if (x.count) {
-                document.getElementById("visits").innerHTML = "visitors: " + x.count
+                document.getElementById("visits").innerHTML = "<table border=1 cellspacing=0 cellpadding=6><tr><td>visitors: " + x.count + "</td></tr></table>"
             }
         })
 

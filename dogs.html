@@ -1,0 +1,59 @@
+<html>
+<head>
+    <title>my dogs</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <link rel="icon" href="dogs.jpg">
+</head>
+
+<body bgcolor="black" text="white" link="white" vlink="white" alink="white">
+
+<button id="btn" onclick="change()">white mode</button>
+<a href="index.html"><button>back</button></a>
+
+
+<center>
+<h1>my dogs</h1>
+<br>
+<br>
+ <img src="dogs.jpg" height="560">
+<br>
+<br>
+<br>
+
+</center>
+
+<script>
+    var black = true
+
+    function change() {
+        if (black == true) {
+            document.body.bgColor = "white"
+            document.body.text = "black"
+
+            document.body.link = "black"
+            document.body.vLink = "black"
+            document.body.aLink = "black"
+            document.getElementById("btn").innerHTML = "black mode"
+            black = false
+            localStorage.setItem("mode", "white")
+        }
+        else {
+            document.body.bgColor = "black"
+            document.body.text = "white"
+            document.body.link = "white"
+            document.body.vLink = "white"
+            document.body.aLink = "white"
+            document.getElementById("btn").innerHTML = "white mode"
+            black = true
+            localStorage.setItem("mode", "black")
+        }
+    }
+
+   if (localStorage.getItem("mode") == "white") {
+        change()
+    }
+</script>
+
+</body>
+</html>

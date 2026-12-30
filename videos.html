@@ -1,0 +1,58 @@
+<html>
+<head>
+    <title>my videos</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+  <link rel="icon" href="dogs.jpg">
+</head>
+
+<body bgcolor="black" text="white" link="white" vlink="white" alink="white">
+
+<button id="btn" onclick="change()">white mode</button>
+<a href="index.html"><button>back</button></a>
+
+<h1>my videos</h1>
+
+<hr>
+<p><a href="https://www.youtube.com/@Farten1" target="_blank">my youtube channel</a></p>
+
+<ul>
+    <li><a href="https://www.youtube.com/watch?v=YdUdc7zqYg8" target="_blank">GMods Worst Ripoffs</a></li>
+    <li><a href="https://www.youtube.com/watch?v=IeyGmdhO9oc" target="_blank">Best Roblox Game</a></li>
+   <li><a href="https://www.youtube.com/watch?v=2JqZOvhPXZA" target="_blank">This is GMOD 2</a></li>
+</ul>
+
+
+<script>
+    var black = true
+    function change() {
+        if (black == true) {
+            document.body.bgColor = "white"
+            document.body.text = "black"
+            document.body.link = "black"
+            document.body.vLink = "black"
+            document.body.aLink = "black"
+            document.getElementById("btn").innerHTML = "black mode"
+            black = false
+             localStorage.setItem("mode", "white")
+        }
+        else {
+            document.body.bgColor = "black"
+            document.body.text = "white"
+            document.body.link = "white"
+            document.body.vLink = "white"
+            document.body.aLink = "white"
+            document.getElementById("btn").innerHTML = "white mode"
+            black = true
+            localStorage.setItem("mode", "black")
+        }
+    }
+
+
+    if (localStorage.getItem("mode") == "white") {
+        change()
+    }
+</script>
+
+</body>
+</html>

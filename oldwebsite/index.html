@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Daws</title>
+  <link rel="icon" type="image/png" href="pluv.png">
+<link rel="stylesheet" href="background.css">
+</head>
+<body>
+
+  <div id="loading-screen">
+    <video autoplay muted loop id="loading-video">
+      <source src="loading-bg.mp4" type="video/mp4">
+    </video>
+
+    <div class="loading-spinner"></div>
+
+    <div class="loading-box">
+      <div class="loading-title">INITIALIZING SYSTEM</div>
+
+      <div id="loading-lines">
+        <p class="load-line">Loading SCRIPT Check...</p>
+        <p class="load-line">Loading HTML...</p>
+        <p class="load-line">Loading CSS...</p>
+        <p class="load-line">Loading JavaScript...</p>
+        <p class="load-line">Building Interface...</p>
+        <p class="load-line">Loading Pluv...</p>
+        <p class="load-line">Spawning Z-City Character...</p>
+        <p class="load-line">Done.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-username" id="topName">Dirma</div>
+
+  <main class="page-content">
+    <div class="menu-container">
+      <div class="menu-left">
+        <a href="projects/" target="_blank" class="menu-button">PROJECTS</a>
+      </div>
+      <div class="menu-center"></div>
+      <div class="menu-right">
+        <a href="socials/" target="_blank" class="menu-button">SOCIALS "WIP"</a>
+      </div>
+    </div>
+
+    <div id="character-container">
+      <img src="character.png" id="character" alt="Character">
+    </div>
+
+    <div style="height:100px;"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-left">
+      <span>UNDER MAINTENANCE</span>
+    </div>
+    <div class="footer-center">
+      <span>&copy; 2026 @Farten1</span>
+    </div>
+    <div class="footer-right">
+      <span>Discord: fartenone </span>
+    </div>
+  </footer>
+
+  <div id="pluv-container">
+    <img src="pluv.png" id="pluv" alt="pluv">
+    <div id="pluv-bubble"></div>
+  </div>
+
+  <script src="loading.js"></script>
+  <script src="character.js"></script>
+  <script src="pluv.js"></script>
+
+  <script>
+    const words = [
+      "Random Art", "2026", "::CYBERWORLD::", "Chinese Viruses", "Rolling Kush",
+      "Z-City", "Homicided", "Homigrad", "Gmod", "Madness Combat", "Fulcrum Come in",
+      "LIMP PUMPO", "Question your reality", "Go try Terraria", "Go try Project Zomboid",
+      "You are a SlugCat", "Vote for Daniels!", "It was the weed", "Gmod", "Fergal",
+      "Half-Life 3 will never come out", "De_nuke.Bsp", "Portal 2", "GM_Construct",
+      "2fort.bsp", "I could eat a horse", "I love my girlfriend 🤤", "Acidic Pussy",
+      "Subscribe 2 @Farten1", "Subcribe 2 Wholestolemychips", "Validated by Eggy",
+      "Dirmintor", "She gon call me baby boo", "Evil Gang 2023", "Dj Autism server 2022",
+      "This website under construction", "dead upon shot registering", "Missed Due To Resolver",
+      "Custom Lua", "None of these a Rare", "REPOOOO BUGGGINNN", "The long drive", "BaroTruama",
+      "Aimware","ab di","ab dulek","The Z-City Bar Incident","Z-City Strip Club","Missed Due To ???",
+      "HMMM... I FEEL SO FAT..","Nutella Tricks class","del el a sobi","Lots of inside jokes","discord.gg/JCTsCs8eqp",
+      "Heh Check the source"
+    ];
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    shuffleArray(words);
+
+    let wordIndex = 0;
+    const topNameElement = document.getElementById("topName");
+
+    setInterval(() => {
+      const currentWord = words[wordIndex];
+      document.title = currentWord;
+      topNameElement.textContent = currentWord;
+      wordIndex++;
+      
+      if (wordIndex >= words.length) {
+        shuffleArray(words);
+        wordIndex = 0;
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>

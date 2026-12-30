@@ -16,7 +16,7 @@
 <h1>my dogs</h1>
 <br>
 <br>
- <img src="dogs.jpg" height="560">
+ <img src="dogs.jpg" height="450">
 <br>
 <br>
 <br>
@@ -25,6 +25,10 @@
 
 <script>
     var black = true
+
+    if (window.innerWidth > 1000) {
+        document.body.style.zoom = 2
+    }
 
     function change() {
         if (black == true) {
@@ -54,6 +58,8 @@
         change()
     }
 </script>
+
+<script data-goatcounter="https://farten1.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 </body>
 </html>

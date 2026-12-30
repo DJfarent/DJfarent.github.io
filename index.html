@@ -53,8 +53,14 @@
 
 <p>easiest way to contact me is discord, im <b>fartenone</b></p>
 
+<p id="visits"></p>
+
 <script>
     var black = true
+
+    if (window.innerWidth > 1000) {
+        document.body.style.zoom = 2
+    }
 
     function change() {
         if (black == true) {
@@ -85,7 +91,17 @@
       change()
     }
 
+    fetch("https://farten1.goatcounter.com/counter/TOTAL.json")
+        .then(function (x) { return x.json() })
+        .then(function (x) {
+            if (x.count) {
+                document.getElementById("visits").innerHTML = "visitors: " + x.count
+            }
+        })
+
 </script>
+
+<script data-goatcounter="https://farten1.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 </body>
 </html>

@@ -26,9 +26,15 @@
 <script>
     var black = true
 
-    if (window.innerWidth > 1000) {
-        document.body.style.zoom = 2
+    function resize() {
+        var size = Math.min(window.innerWidth / 900, window.innerHeight / 650)
+        if (size < 1) {
+            size = 1
+        }
+        document.body.style.zoom = size
     }
+    resize()
+    window.onresize = resize
 
     function change() {
         if (black == true) {

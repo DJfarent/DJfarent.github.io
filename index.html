@@ -34,7 +34,16 @@
 
 
 <p><a href="stuff.html">stuff i can do</a></p>
-<table align="right" width="45%"><tr><td><font size="2">you are here now</font><div id="visits"></div></td></tr></table>
+<table align="right" width="45%"><tr><td>
+    <table align="left"><tr><td>
+        <font size="2">you are here now</font>
+        <div id="visits"></div>
+    </td></tr></table>
+    <table align="left"><tr><td>
+        <font size="2">my fav music</font><br>
+        <iframe src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/users/1230342163/favorites&color=%23ff0000&hide_related=true&show_teaser=false" width="185" height="270" frameborder="0"></iframe>
+    </td></tr></table>
+</td></tr></table>
 <p><a href="videos.html">my videos</a></p>
 <p><a href="dogs.html">my dogs</a></p>
 
@@ -96,13 +105,56 @@
       change()
     }
 
-    fetch("https://farten1.goatcounter.com/counter/TOTAL.json")
+    var num = 0
+    var counted = false
+
+    function showvisits() {
+        document.getElementById("visits").innerHTML = "<table border=1 cellspacing=0 cellpadding=6><tr><td>visitors: <font id=num>" + num + "</font></td></tr></table>"
+    }
+
+    function goup() {
+        counted = true
+        if (num == 0) {
+            return
+        }
+        num = num + 1
+        var n = document.getElementById("num")
+        var y = 0
+        n.color = "red"
+        n.style.position = "relative"
+
+        setTimeout(function () {
+            var fly = setInterval(function () {
+                y = y * 1.2 - 1
+                n.style.top = y + "px"
+
+                if (y < -200) {
+                    clearInterval(fly)
+                    showvisits()
+                }
+            }, 20)
+        }, 600)
+    }
+
+    if (localStorage.getItem("visits")) {
+        num = Number(localStorage.getItem("visits"))
+        showvisits()
+    }
+
+    fetch("https://farten1.goatcounter.com/counter/TOTAL.json?start=2026-12-30")
         .then(function (x) { return x.json() })
         .then(function (x) {
-            if (x.count) {
-                document.getElementById("visits").innerHTML = "<table border=1 cellspacing=0 cellpadding=6><tr><td>visitors: " + x.count + "</td></tr></table>"
+            if (x.count && counted == false) {
+                num = Number(x.count.replace(/[^0-9]/g, ""))
+                localStorage.setItem("visits", num)
+                showvisits()
             }
         })
+        .catch(function () { })
+
+    window.onload = function () {
+        setTimeout(goup, 3000)
+    }
 
 </script>
 

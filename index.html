@@ -106,34 +106,45 @@
     }
 
     var num = 0
-    var counted = false
 
     function showvisits() {
         document.getElementById("visits").innerHTML = "<table border=1 cellspacing=0 cellpadding=6><tr><td>visitors: <font id=num>" + num + "</font></td></tr></table>"
     }
 
     function goup() {
-        counted = true
         if (num == 0) {
             return
         }
-        num = num + 1
-        var n = document.getElementById("num")
-        var y = 0
-        n.color = "red"
-        n.style.position = "relative"
+        var red = 0
+        var up = true
 
-        setTimeout(function () {
-            var fly = setInterval(function () {
-                y = y * 1.2 - 1
-                n.style.top = y + "px"
+        var fade = setInterval(function () {
+            var n = document.getElementById("num")
 
-                if (y < -200) {
-                    clearInterval(fly)
-                    showvisits()
+            if (up == true) {
+                red = red + 15
+                if (red >= 255) {
+                    up = false
+                    num = num + 1
+                    n.innerHTML = num
                 }
-            }, 20)
-        }, 600)
+            }
+            else {
+                red = red - 5
+            }
+
+            if (black == true) {
+                n.style.color = "rgb(255," + (255 - red) + "," + (255 - red) + ")"
+            }
+            else {
+                n.style.color = "rgb(" + red + ",0,0)"
+            }
+
+            if (red <= 0) {
+                clearInterval(fade)
+                showvisits()
+            }
+        }, 20)
     }
 
     if (localStorage.getItem("visits")) {
@@ -144,17 +155,14 @@
     fetch("https://farten1.goatcounter.com/counter/TOTAL.json?start=2026-12-30")
         .then(function (x) { return x.json() })
         .then(function (x) {
-            if (x.count && counted == false) {
+            if (x.count) {
                 num = Number(x.count.replace(/[^0-9]/g, ""))
                 localStorage.setItem("visits", num)
                 showvisits()
             }
+            goup()
         })
-        .catch(function () { })
-
-    window.onload = function () {
-        setTimeout(goup, 3000)
-    }
+        .catch(goup)
 
 </script>
 
